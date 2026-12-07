@@ -1,0 +1,11 @@
+RADAR WATCH
+-----------
+
+{% for item in picks %}
+* {{ item.title }}
+{{ item.source }} | {{ item.type }}
+{{ item.summary }}
+Why it matters: {{ item.why_it_matters }}
+Read at {{ item.source }}: {{ item.url }}
+
+{% endfor %}

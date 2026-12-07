@@ -1,0 +1,28 @@
+# Radar Watch only. Kept separate so these feeds never affect main ranking.
+enabled: true
+max_items: 2
+lookback_hours: 72
+min_score: 7
+
+feeds:
+  - name: Unmanned Airspace (Counter-UAS)
+    url: https://www.unmannedairspace.info/category/counter-uas-systems-and-policies/feed/
+    weight: 1.5
+  - name: Microwave Journal (Aerospace and Defense)
+    url: https://www.microwavejournal.com/rss/topic/3372
+    weight: 1.5
+  - name: DroneLife (Counter-UAS)
+    url: https://dronelife.com/tag/counter-uas/feed/
+    weight: 1.3
+  - name: C-UAS Hub
+    url: https://cuashub.com/en/feed/?post_type=content
+    weight: 1.2
+  - name: Microwave Journal (Industry News)
+    url: https://www.microwavejournal.com/rss/topic/3369
+    weight: 1.2
+  - name: Semiconductor Today
+    url: https://www.semiconductor-today.com/rss/news.xml
+    weight: 1.1
+  - name: Defense News
+    url: https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml
+    weight: 0.8
