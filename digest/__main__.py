@@ -179,6 +179,26 @@ def main(argv: list[str] | None = None) -> int:
     subject = render.subject_line(run_date)
     log.info("stage=render html_bytes=%d text_bytes=%d", len(html), len(text))
 
+    # 6b. Radar Watch (optional, never fatal). Import, fetch, select and render
+    # all live inside this try: any error means an email without the section.
+    radar_picks: list = []
+    try:
+        from . import radar
+
+        radar_picks = radar.run(
+            settings=settings,
+            conn=conn,
+            fresh=fresh,
+            kept=kept,
+            digest=digest_response,
+            use_llm=not args.no_llm,
+        )
+        html, text = radar.apply(html, text, radar_picks, digest_response)
+        log.info("stage=radar picks=%d html_bytes=%d", len(radar_picks), len(html))
+    except Exception as exc:
+        radar_picks = []
+        log.warning("stage=radar skipped: %s: %s", type(exc).__name__, exc)
+
     if dry_run:
         OUT_DIR.mkdir(exist_ok=True)
         (OUT_DIR / "preview.html").write_text(html)
@@ -209,6 +229,16 @@ def main(argv: list[str] | None = None) -> int:
     state.mark_seen(conn, fresh)
     pruned = state.prune_seen(conn, days=30)
     log.info("stage=state seen_added=%d pruned=%d", len(fresh), pruned)
+
+    # 9. Radar history (optional, never fatal): only after a real send.
+    if radar_picks:
+        try:
+            from . import radar
+
+            radar.record_sent(conn, radar_picks, run_date)
+            log.info("stage=radar_state recorded=%d", len(radar_picks))
+        except Exception as exc:
+            log.warning("stage=radar_state skipped: %s: %s", type(exc).__name__, exc)
     return EXIT_OK
 
 

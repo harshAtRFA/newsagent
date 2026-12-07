@@ -1,0 +1,33 @@
+RFA CHIP DIGEST 2026-08-10
+
+TSMC's A14 roadmap reveal is the day's defining story, locking in a 2028 production target that keeps the foundry a node ahead of Samsung and Intel. Meanwhile, machine learning placement tools continue their march into mainstream EDA flows.
+
+FOUNDRY AND PROCESS
+-------------------
+
+* TSMC commits A14 node to 2028 production
+At its technology symposium, TSMC laid out the A14 process roadmap with production slated for 2028, claiming a 15 percent speed gain over N2 at equal power. The node pairs second-generation nanosheet transistors with a new standard cell architecture aimed at AI accelerators. CoWoS packaging capacity is also set to double next year.
+Why it matters: The announced schedule keeps TSMC roughly a full node ahead of Samsung and Intel Foundry, which shapes where every major AI chip lands through the decade.
+Read at Example Chip News: https://example.com/tsmc-14a
+Related: https://example.com/tsmc-14a-analysis
+
+AI HARDWARE
+-----------
+
+* Nvidia's B300 accelerator targets datacenter refresh cycles
+Nvidia introduced the B300 accelerator at GTC with higher HBM capacity and a revised NVLink topology. Early cloud partners are already listing instances for the first half of next year.
+Why it matters: Each accelerator generation resets the economics of training clusters, and B300 supply will determine who can scale next year.
+Read at EE Times: https://example.com/nvidia-b300
+
+AI IN CHIP DESIGN
+-----------------
+
+* Cadence ships reinforcement learning placement in Innovus
+Cadence added a reinforcement learning placement engine to Innovus, reporting single-digit PPA gains on customer testcases. The feature moves ML placement from research demos into a mainstream production flow.
+Why it matters: Production EDA adoption is the real signal that AI-assisted physical design has crossed from papers into tapeouts.
+Read at SemiEngineering: https://example.com/cadence-rl-placement
+
+--
+You are receiving RFA Chip Digest, a semiconductor news summary sent to a
+small private list. To unsubscribe, reply to this email with the word
+"unsubscribe" and you will be removed.
